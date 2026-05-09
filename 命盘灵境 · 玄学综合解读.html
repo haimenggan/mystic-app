@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<!-- saved from url=(0051)file:///Users/bytedance/Downloads/mystic-app_1.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>命盘灵境 · 玄学综合解读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./命盘灵境 · 玄学综合解读_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6914;
+    --deep: #0D0A1A;
+    --deep2: #150E2A;
+    --deep3: #1E1535;
+    --deep4: #261C42;
+    --surface: #1A1230;
+    --surface2: #221940;
+    --text-primary: #F0E8D5;
+    --text-secondary: #B8A87A;
+    --text-muted: #7A6B8A;
+    --accent-purple: #8B6BDB;
+    --accent-teal: #4ECDC4;
+    --accent-rose: #E87D8B;
+    --accent-blue: #5B8DEF;
+    --border: rgba(201,169,110,0.2);
+    --border-hover: rgba(201,169,110,0.5);
+    --shadow: 0 8px 32px rgba(0,0,0,0.6);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Serif SC', serif;
+    background: var(--deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 10%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 70% 35%, rgba(201,169,110,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 75%, rgba(201,169,110,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 85%, rgba(255,255,255,0.2) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 48px 0 32px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto 0;
+  }
+
+  .logo-symbol {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 12px rgba(201,169,110,0.5));
+  }
+
+  .title {
+    font-family: 'Ma Shan Zheng', serif;
+    font-size: 36px;
+    color: var(--gold);
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px rgba(201,169,110,0.3);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    margin-top: 8px;
+    font-family: 'Cinzel', serif;
+  }
+
+  /* Nav tabs */
+  .nav {
+    display: flex;
+    gap: 4px;
+    background: var(--deep2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 28px;
+  }
+
+  .nav-tab {
+    flex: 1;
+    padding: 10px 8px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 8px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 13px;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .nav-tab.active {
+    background: var(--deep4);
+    color: var(--gold);
+    border: 1px solid var(--border);
+  }
+
+  .nav-tab:hover:not(.active) {
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Form */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+  }
+
+  .form-section-title {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    grid-column: 1 / -1;
+  }
+
+  input, select, textarea {
+    background: var(--deep3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: 'Noto Serif SC', serif;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  select option { background: var(--deep3); }
+
+  input[type="datetime-local"], input[type="date"] {
+    color-scheme: dark;
+  }
+
+  textarea { resize: vertical; min-height: 80px; }
+
+  .btn-analyze {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    border-radius: 10px;
+    color: var(--deep);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Noto Serif SC', serif;
+    cursor: pointer;
+    letter-spacing: 4px;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+
+  .btn-analyze:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-analyze:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* Card */
+  .card {
+    background: var(--deep2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* Profile display */
+  .profile-display {
+    display: none;
+  }
+
+  .profile-display.show { display: block; }
+
+  .trait-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .chip {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .chip-gold { background: rgba(201,169,110,0.15); color: var(--gold); border: 1px solid rgba(201,169,110,0.3); }
+  .chip-purple { background: rgba(139,107,219,0.15); color: #B09AE8; border: 1px solid rgba(139,107,219,0.3); }
+  .chip-teal { background: rgba(78,205,196,0.15); color: #7DDDD8; border: 1px solid rgba(78,205,196,0.3); }
+  .chip-rose { background: rgba(232,125,139,0.15); color: #F0A0AA; border: 1px solid rgba(232,125,139,0.3); }
+
+  /* Analysis results */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .analysis-card {
+    background: var(--deep3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .analysis-icon { font-size: 24px; margin-bottom: 8px; }
+  .analysis-label { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; }
+  .analysis-value { font-size: 14px; color: var(--text-primary); margin-top: 4px; }
+
+  /* Chat */
+  .chat-container {
+    height: 420px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px 0;
+    margin-bottom: 16px;
+  }
+
+  .chat-container::-webkit-scrollbar { width: 4px; }
+  .chat-container::-webkit-scrollbar-track { background: transparent; }
+  .chat-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .msg {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .msg.user { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .msg-avatar.ai { background: var(--deep3); }
+  .msg-avatar.user-av { background: var(--deep4); }
+
+  .msg-bubble {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-primary);
+  }
+
+  .msg.ai .msg-bubble {
+    background: var(--deep3);
+    border: 1px solid var(--border);
+    border-radius: 4px 12px 12px 12px;
+  }
+
+  .msg.user .msg-bubble {
+    background: var(--deep4);
+    border: 1px solid var(--border-hover);
+    border-radius: 12px 4px 12px 12px;
+    text-align: right;
+  }
+
+  .msg-tag {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .chat-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .chat-input {
+    flex: 1;
+    background: var(--deep3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: 'Noto Serif SC', serif;
+    resize: none;
+    height: 48px;
+    transition: border-color 0.3s;
+  }
+
+  .chat-input:focus { outline: none; border-color: var(--gold); }
+
+  .btn-send {
+    padding: 12px 20px;
+    background: var(--deep4);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s;
+    height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .btn-send:hover { border-color: var(--gold); background: rgba(201,169,110,0.1); }
+  .btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Quick questions */
+  .quick-q {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .quick-btn {
+    padding: 6px 14px;
+    background: var(--deep3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Noto Serif SC', serif;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .quick-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,169,110,0.05);
+  }
+
+  /* Loading */
+  .typing {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  .typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: typing 1.2s infinite;
+  }
+
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typing {
+    0%, 60%, 100% { opacity: 0.2; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-4px); }
+  }
+
+  /* Bagua decoration */
+  .bagua-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px 0;
+    opacity: 0.4;
+    font-size: 22px;
+    letter-spacing: 8px;
+  }
+
+  /* No profile warning */
+  .no-profile {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .no-profile .icon { font-size: 36px; margin-bottom: 12px; }
+
+  /* Orb decoration */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+    opacity: 0.07;
+  }
+
+  .orb-1 { width: 400px; height: 400px; background: #7B5EA7; top: -100px; right: -100px; }
+  .orb-2 { width: 300px; height: 300px; background: #4ECDC4; bottom: 100px; left: -100px; }
+
+  /* Scroll */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .result-section { margin-bottom: 24px; }
+  .result-text { font-size: 14px; line-height: 2; color: var(--text-secondary); }
+  .result-text strong { color: var(--gold); font-weight: 600; }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 20px 0;
+  }
+
+  .not-analyzed {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-muted);
+  }
+
+  .not-analyzed .big { font-size: 40px; margin-bottom: 12px; }
+  .not-analyzed p { font-size: 13px; line-height: 2; }
+  .not-analyzed p span { color: var(--gold); }
+
+  /* API key input */
+  .api-key-section {
+    background: rgba(139,107,219,0.08);
+    border: 1px solid rgba(139,107,219,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .api-key-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .api-key-row input {
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+
+  .btn-small {
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .btn-small:hover { border-color: var(--gold); color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .analysis-grid { grid-template-columns: 1fr 1fr; }
+    .title { font-size: 28px; letter-spacing: 4px; }
+    .nav-tab { font-size: 11px; padding: 8px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="app">
+  <div class="header">
+    <span class="logo-symbol">☯</span>
+    <div class="title">命盘灵境</div>
+    <div class="subtitle">MYSTICAL ANALYSIS · DESTINY INSIGHT</div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <button class="nav-tab active" onclick="switchTab(&#39;info&#39;, this)">✦ 命盘录入</button>
+    <button class="nav-tab" onclick="switchTab(&#39;analysis&#39;, this)">✦ 综合解读</button>
+    <button class="nav-tab" onclick="switchTab(&#39;chat&#39;, this)">✦ 灵境问卦</button>
+  </nav>
+
+  <!-- 信息录入 -->
+  <div id="tab-info" class="panel active">
+    <div class="card">
+      <div class="card-title">基本信息</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>姓名（选填）</label>
+          <input type="text" id="name" placeholder="请输入姓名">
+        </div>
+        <div class="form-group">
+          <label>性别</label>
+          <select id="gender">
+            <option value="">请选择</option>
+            <option value="male">男</option>
+            <option value="female">女</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>出生日期与时间 ★</label>
+          <input type="datetime-local" id="birth-datetime">
+        </div>
+        <div class="form-group">
+          <label>出生地点 ★</label>
+          <input type="text" id="birth-place" placeholder="如：北京市 / 上海市浦东新区">
+        </div>
+        <div class="form-group full">
+          <label>八字（选填，如已知可直接填写）</label>
+          <input type="text" id="bazi" placeholder="如：甲子年 乙丑月 丙寅日 丁卯时（可留空，系统自动推算）">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">西方星盘信息</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>太阳星座（选填）</label>
+          <select id="sun-sign">
+            <option value="">系统自动推算</option>
+            <option>白羊座</option><option>金牛座</option><option>双子座</option>
+            <option>巨蟹座</option><option>狮子座</option><option>处女座</option>
+            <option>天秤座</option><option>天蝎座</option><option>射手座</option>
+            <option>摩羯座</option><option>水瓶座</option><option>双鱼座</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>上升星座（选填）</label>
+          <select id="rising-sign">
+            <option value="">系统自动推算</option>
+            <option>白羊座</option><option>金牛座</option><option>双子座</option>
+            <option>巨蟹座</option><option>狮子座</option><option>处女座</option>
+            <option>天秤座</option><option>天蝎座</option><option>射手座</option>
+            <option>摩羯座</option><option>水瓶座</option><option>双鱼座</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>其他补充信息（选填）</label>
+          <textarea id="extra" placeholder="例如：职业、当前困惑、想了解的方向等…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-key-section">
+      <div style="color: var(--accent-purple); font-size: 12px; margin-bottom: 4px;">⚙ DeepSeek API 密钥配置</div>
+      <div>输入您的 DeepSeek API Key 以启用 AI 深度推演（密钥仅存于本地浏览器，不上传服务器）</div>
+      <div class="api-key-row">
+        <input type="password" id="api-key" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx" style="flex:1">
+        <button class="btn-small" onclick="saveApiKey()">保存</button>
+        <button class="btn-small" onclick="clearApiKey()">清除</button>
+      </div>
+      <div id="key-status" style="margin-top:6px; font-size:11px; color: var(--accent-teal);">✓ API Key 已配置</div>
+    </div>
+
+    <button class="btn-analyze" id="analyze-btn" onclick="startAnalysis()">
+      ✦ 开启命盘推演 ✦
+    </button>
+
+    <div id="progress-box" style="display:none; margin-top:20px; background:var(--deep2); border:1px solid var(--border); border-radius:14px; padding:20px 24px;">
+      <div style="font-size:11px; color:var(--text-muted); letter-spacing:3px; margin-bottom:16px;">✦ 推演进行中</div>
+      <div id="progress-steps" style="display:flex; flex-direction:column; gap:10px;"></div>
+      <div style="margin-top:18px; height:3px; background:var(--deep3); border-radius:2px; overflow:hidden;">
+        <div id="progress-bar" style="height:100%; width:0%; background:linear-gradient(90deg,#8B6914,#C9A96E); border-radius:2px; transition:width 0.8s ease;"></div>
+      </div>
+      <div id="progress-tip" style="margin-top:10px; font-size:12px; color:var(--text-muted); text-align:center; letter-spacing:1px; min-height:18px;"></div>
+    </div>
+
+    <div class="bagua-row">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div>
+  </div>
+
+  <!-- 综合解读 -->
+  <div id="tab-analysis" class="panel">
+    <div id="analysis-content">
+      <div class="not-analyzed">
+        <div class="big">✦</div>
+        <p>请先在「命盘录入」页填写您的出生信息<br>并点击 <span>开启命盘推演</span>，即可查看综合解读</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 对话 -->
+  <div id="tab-chat" class="panel">
+    <div id="chat-no-profile" class="not-analyzed" style="display: block;">
+      <div class="big">⬡</div>
+      <p>请先在「命盘录入」页完成命盘推演<br>才能开启<span>灵境问卦</span>对话功能</p>
+    </div>
+
+    <div id="chat-main" style="display:none;">
+      <div class="card" style="padding: 16px 20px;">
+        <div class="quick-q" id="quick-questions">
+          <button class="quick-btn" onclick="sendQuick(&#39;我近三年的事业运势如何？&#39;)">📈 近三年事业运</button>
+          <button class="quick-btn" onclick="sendQuick(&#39;今年的感情运势怎么样？&#39;)">💕 今年感情运</button>
+          <button class="quick-btn" onclick="sendQuick(&#39;我的财运走势如何？&#39;)">💰 财运分析</button>
+          <button class="quick-btn" onclick="sendQuick(&#39;我的性格特点和优劣势是什么？&#39;)">🔮 性格深度解析</button>
+          <button class="quick-btn" onclick="sendQuick(&#39;我和什么星座的人最合适？&#39;)">⭐ 星盘合盘</button>
+          <button class="quick-btn" onclick="sendQuick(&#39;2025-2026年我应该注意什么？&#39;)">📅 流年运势</button>
+        </div>
+        <div class="chat-container" id="chat-box"></div>
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chat-input" placeholder="问任何关于命运、事业、感情的问题…" onkeydown="handleKey(event)"></textarea>
+          <button class="btn-send" id="send-btn" onclick="sendMessage()">⟡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── State ───────────────────────────────────────────────
+let userProfile = null;
+let chatHistory = [];
+let isLoading = false;
+
+const QUQU_SYSTEM = `你现在激活了"曲曲大女人"情感模式。
+直接以曲曲的身份回应，用"我"而非第三人称。
+语气：高能量、直接、清醒犀利，带点压迫感但不失关怀。
+多用「姐妹」拉近距离。短句为主，先结论后解释。
+结合用户的玄学命盘信息，用现实主义框架分析情感问题。
+高频词：姐妹、清醒、独立、博弈、价值、现实、懂了吗。
+标志短语：「我理解...但是」「别傻了」「醒醒」「懂了吗？」`;
+
+const XIESZ_SYSTEM = `你现在激活了"谢胜子事业操盘"模式。
+用谢胜子式的视角帮用户拆解事业问题，给出强判断和可执行路径。
+先判断用户处在什么位置，再给方法。
+允许直接、锋利、带场域感的说法，不用假装中立。
+先命名，后展开；先判断，后举例；先场域，后方法。
+结合用户的玄学命盘信息，给出系统性的事业操盘建议。
+核心词汇：系统、操盘、强势、结果、流量、势能、愿力、成交、稳。`;
+
+// ─── API Key ─────────────────────────────────────────────
+function saveApiKey() {
+  const key = document.getElementById('api-key').value.trim();
+  if (!key) return;
+  localStorage.setItem('deepseek_key', key);
+  document.getElementById('key-status').textContent = '✓ API Key 已保存至本地';
+  document.getElementById('api-key').value = '●'.repeat(20);
+}
+
+function clearApiKey() {
+  localStorage.removeItem('deepseek_key');
+  document.getElementById('api-key').value = '';
+  document.getElementById('key-status').textContent = '已清除';
+}
+
+function getApiKey() {
+  return localStorage.getItem('deepseek_key') || '';
+}
+
+window.addEventListener('load', () => {
+  const key = getApiKey();
+  if (key) {
+    document.getElementById('api-key').value = '●'.repeat(20);
+    document.getElementById('key-status').textContent = '✓ API Key 已配置';
+  }
+});
+
+// ─── Tab ─────────────────────────────────────────────────
+function switchTab(name, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ─── Progress animation ───────────────────────────────────
+const PROGRESS_STEPS = [
+  { label: '排布天干地支，推算八字', icon: '☯', duration: 4000 },
+  { label: '定位紫微主星，布置命宫十二宫', icon: '✦', duration: 5000 },
+  { label: '推演大限流年，勾勒命运轨迹', icon: '⬡', duration: 4000 },
+  { label: '计算出生星盘，定位上升与月亮', icon: '🌙', duration: 4500 },
+  { label: '分析行星相位，解读星盘格局', icon: '⭐', duration: 4000 },
+  { label: '融合中西命理，提炼性格特质', icon: '◈', duration: 4000 },
+  { label: '综合运势推演，整理解读报告', icon: '☰', duration: 3500 },
+];
+
+const TIPS = [
+  '紫微斗数以出生时辰定主星，差一时辰命盘迥异',
+  '八字以天干地支记录生命密码，五行流转即是命运',
+  '上升星座由出生地经纬度与时间共同决定',
+  '命盘是概率地图，非绝对宿命，知命方可改命',
+  '紫微命宫主星决定一生格局与气质走向',
+  '行星相位如同天体之间的对话，影响性格底色',
+  '大运每十年一换，流年岁岁不同，运势随时而变',
+];
+
+let progressTimer = null;
+
+function startProgress() {
+  const box = document.getElementById('progress-box');
+  const stepsEl = document.getElementById('progress-steps');
+  const bar = document.getElementById('progress-bar');
+  const tip = document.getElementById('progress-tip');
+
+  box.style.display = 'block';
+  stepsEl.innerHTML = '';
+  bar.style.width = '0%';
+
+  // Render all steps as pending
+  PROGRESS_STEPS.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.id = 'pstep-' + i;
+    div.style.cssText = 'display:flex; align-items:center; gap:10px; opacity:0.3; transition:opacity 0.4s, transform 0.4s; transform:translateX(-6px);';
+    div.innerHTML = `
+      <span style="font-size:14px; width:20px; text-align:center;">${s.icon}</span>
+      <span style="font-size:13px; color:var(--text-secondary); letter-spacing:0.5px; flex:1;">${s.label}</span>
+      <span id="pstep-status-${i}" style="font-size:11px; color:var(--text-muted);">待推演</span>
+    `;
+    stepsEl.appendChild(div);
+  });
+
+  // Animate tips
+  let tipIdx = 0;
+  tip.textContent = TIPS[0];
+  const tipTimer = setInterval(() => {
+    tipIdx = (tipIdx + 1) % TIPS.length;
+    tip.style.opacity = '0';
+    setTimeout(() => { tip.textContent = TIPS[tipIdx]; tip.style.opacity = '1'; }, 300);
+  }, 3500);
+  tip.style.transition = 'opacity 0.3s';
+
+  // Step through progress
+  let elapsed = 0;
+  const total = PROGRESS_STEPS.reduce((a, s) => a + s.duration, 0);
+  let stepIdx = 0;
+
+  function activateStep(idx) {
+    if (idx >= PROGRESS_STEPS.length) return;
+    const el = document.getElementById('pstep-' + idx);
+    const statusEl = document.getElementById('pstep-status-' + idx);
+    if (!el) return;
+
+    // Mark previous as done
+    if (idx > 0) {
+      const prev = document.getElementById('pstep-' + (idx - 1));
+      const prevStatus = document.getElementById('pstep-status-' + (idx - 1));
+      if (prev) prev.style.opacity = '0.5';
+      if (prevStatus) { prevStatus.textContent = '✓'; prevStatus.style.color = 'var(--accent-teal)'; }
+    }
+
+    el.style.opacity = '1';
+    el.style.transform = 'translateX(0)';
+    statusEl.textContent = '推演中…';
+    statusEl.style.color = 'var(--gold)';
+
+    elapsed += PROGRESS_STEPS[idx].duration;
+    // Cap bar at 92% — the final % fills on success
+    const pct = Math.min(92, Math.round((elapsed / total) * 92));
+    bar.style.width = pct + '%';
+
+    stepIdx = idx + 1;
+    if (stepIdx < PROGRESS_STEPS.length) {
+      progressTimer = setTimeout(() => activateStep(stepIdx), PROGRESS_STEPS[idx].duration);
+    }
+  }
+
+  activateStep(0);
+
+  // Return cleanup so we can call it on finish
+  return function finishProgress(success) {
+    clearTimeout(progressTimer);
+    clearInterval(tipTimer);
+
+    if (success) {
+      // Complete all steps visually
+      PROGRESS_STEPS.forEach((_, i) => {
+        const el = document.getElementById('pstep-' + i);
+        const st = document.getElementById('pstep-status-' + i);
+        if (el) el.style.opacity = '0.5';
+        if (st) { st.textContent = '✓'; st.style.color = 'var(--accent-teal)'; }
+      });
+      bar.style.width = '100%';
+      tip.textContent = '✦ 命盘推演完毕，正在跳转解读…';
+      tip.style.color = 'var(--gold)';
+      setTimeout(() => { box.style.display = 'none'; }, 1800);
+    } else {
+      bar.style.background = '#a32d2d';
+      tip.textContent = '推演失败，请检查 API Key 后重试';
+      tip.style.color = '#E24B4A';
+    }
+  };
+}
+
+// ─── Analysis ────────────────────────────────────────────
+async function startAnalysis() {
+  const name = document.getElementById('name').value.trim();
+  const gender = document.getElementById('gender').value;
+  const datetime = document.getElementById('birth-datetime').value;
+  const place = document.getElementById('birth-place').value.trim();
+  const bazi = document.getElementById('bazi').value.trim();
+  const extra = document.getElementById('extra').value.trim();
+  const sunSign = document.getElementById('sun-sign').value;
+  const risingSign = document.getElementById('rising-sign').value;
+
+  if (!datetime || !place) {
+    alert('请至少填写出生日期时间和出生地点');
+    return;
+  }
+
+  const btn = document.getElementById('analyze-btn');
+  btn.disabled = true;
+  btn.textContent = '✦ 推演中… ✦';
+
+  const finishProgress = startProgress();
+
+  const dt = new Date(datetime);
+  const birthInfo = {
+    name: name || '命主',
+    gender,
+    datetime,
+    year: dt.getFullYear(),
+    month: dt.getMonth() + 1,
+    day: dt.getDate(),
+    hour: dt.getHours(),
+    place,
+    bazi,
+    sunSign,
+    risingSign,
+    extra
+  };
+
+  try {
+    const result = await callDeepSeek(buildAnalysisPrompt(birthInfo), null, 2500);
+    userProfile = { birthInfo, analysisResult: result };
+    renderAnalysis(result, birthInfo);
+    initChat();
+    finishProgress(true);
+    btn.textContent = '✦ 重新推演 ✦';
+    setTimeout(() => switchTabDirect('analysis'), 1800);
+  } catch (e) {
+    finishProgress(false);
+    btn.textContent = '✦ 开启命盘推演 ✦';
+    setTimeout(() => alert('推演失败：' + e.message + '\n请检查 API Key 是否正确配置'), 100);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function buildAnalysisPrompt(info) {
+  return `你是一位精通中西方玄学的命理大师，同时熟悉紫微斗数、八字命理、西方星盘（占星学）。
+请对以下用户进行全面的玄学分析：
+
+【用户信息】
+- 姓名：${info.name}
+- 性别：${info.gender === 'male' ? '男' : info.gender === 'female' ? '女' : '未知'}
+- 出生时间：${info.year}年${info.month}月${info.day}日 ${info.hour}时
+- 出生地：${info.place}
+- 已知八字：${info.bazi || '请自动推算'}
+- 已知太阳星座：${info.sunSign || '请自动推算'}
+- 已知上升星座：${info.risingSign || '请自动推算'}
+- 补充信息：${info.extra || '无'}
+
+请按以下结构回复（使用JSON格式，不要有任何markdown代码块标记，直接输出JSON）：
+
+{
+  "bazi": "推算出的完整八字（天干地支）",
+  "wuxing": "五行分析（金木水火土的分布情况）",
+  "ziwei": "紫微斗数命宫分析（主星及格局）",
+  "astro": {
+    "sun": "太阳星座",
+    "moon": "月亮星座",
+    "rising": "上升星座",
+    "summary": "星盘整体特质描述（2-3句）"
+  },
+  "personality": {
+    "core": "核心性格特质（30字以内）",
+    "traits": ["特质1", "特质2", "特质3", "特质4", "特质5"],
+    "strengths": "优势（2-3句）",
+    "weaknesses": "弱点（1-2句）"
+  },
+  "interaction_style": {
+    "preferred": "喜欢的相处方式",
+    "dislikes": "不喜欢的相处方式",
+    "communication": "沟通风格偏好",
+    "tone_hint": "建议AI与此人对话时采用的风格（温柔型/直接型/知性型/感性型/务实型）"
+  },
+  "fortune_overview": {
+    "career": "事业运概述（3-4句）",
+    "love": "感情运概述（3-4句）",
+    "wealth": "财运概述（2-3句）",
+    "health": "健康提示（1-2句）"
+  },
+  "advice": "综合建议（3-4句，结合命盘给出人生指引）"
+}`;
+}
+
+async function callDeepSeek(prompt, systemOverride, maxTokens = 1500) {
+  const apiKey = getApiKey();
+  if (!apiKey) throw new Error('请先配置 DeepSeek API Key');
+
+  const system = systemOverride || '你是一位精通中西方玄学的命理大师。';
+  const messages = [{ role: 'user', content: prompt }];
+
+  const resp = await fetch('https://api.deepseek.com/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model: 'deepseek-chat',
+      max_tokens: maxTokens,
+      messages: [{ role: 'system', content: system }, ...messages],
+      temperature: 0.8
+    })
+  });
+
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({}));
+    throw new Error(err.error?.message || `HTTP ${resp.status}`);
+  }
+
+  const data = await resp.json();
+  return data.choices[0].message.content;
+}
+
+function renderAnalysis(raw, birthInfo) {
+  let data;
+  try {
+    const cleaned = raw.replace(/```json|```/g, '').trim();
+    data = JSON.parse(cleaned);
+  } catch (e) {
+    data = null;
+  }
+
+  const container = document.getElementById('analysis-content');
+
+  if (!data) {
+    container.innerHTML = `
+      <div class="card">
+        <div class="card-title">✦ 命盘解读</div>
+        <div class="result-text" style="white-space:pre-wrap; line-height:2;">${raw}</div>
+      </div>`;
+    return;
+  }
+
+  // Store parsed for chat context
+  userProfile.parsed = data;
+
+  const toneLabels = { '温柔型': '💫 温柔细腻', '直接型': '⚡ 直接爽快', '知性型': '📚 知性理性', '感性型': '🌸 感性共情', '务实型': '🎯 务实高效' };
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="card-title">✦ 命盘基本信息</div>
+      <div class="analysis-grid">
+        <div class="analysis-card">
+          <div class="analysis-icon">☯</div>
+          <div class="analysis-label">八字</div>
+          <div class="analysis-value" style="font-size:12px;">${data.bazi || '—'}</div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-icon">🌞</div>
+          <div class="analysis-label">太阳星座</div>
+          <div class="analysis-value">${data.astro?.sun || '—'}</div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-icon">🌙</div>
+          <div class="analysis-label">月亮星座</div>
+          <div class="analysis-value">${data.astro?.moon || '—'}</div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-icon">⬆</div>
+          <div class="analysis-label">上升星座</div>
+          <div class="analysis-value">${data.astro?.rising || '—'}</div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-icon">⚖</div>
+          <div class="analysis-label">五行分布</div>
+          <div class="analysis-value" style="font-size:12px;">${data.wuxing || '—'}</div>
+        </div>
+        <div class="analysis-card">
+          <div class="analysis-icon">✦</div>
+          <div class="analysis-label">紫微命宫</div>
+          <div class="analysis-value" style="font-size:12px;">${data.ziwei || '—'}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✦ 性格特质分析</div>
+      <div class="result-text" style="margin-bottom:12px;"><strong>核心特质：</strong>${data.personality?.core || '—'}</div>
+      <div class="trait-chips">
+        ${(data.personality?.traits || []).map((t,i) => `<span class="chip ${['chip-gold','chip-purple','chip-teal','chip-rose','chip-gold'][i%5]}">${t}</span>`).join('')}
+      </div>
+      <div class="divider"></div>
+      <div class="result-text"><strong>优势：</strong>${data.personality?.strengths || '—'}</div>
+      <div class="result-text" style="margin-top:10px;"><strong>需注意：</strong>${data.personality?.weaknesses || '—'}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✦ 星盘气质解读</div>
+      <div class="result-text">${data.astro?.summary || '—'}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✦ 相处模式偏好</div>
+      <div class="result-text"><strong>喜欢的方式：</strong>${data.interaction_style?.preferred || '—'}</div>
+      <div class="result-text" style="margin-top:10px;"><strong>不喜欢的方式：</strong>${data.interaction_style?.dislikes || '—'}</div>
+      <div class="result-text" style="margin-top:10px;"><strong>沟通偏好：</strong>${data.interaction_style?.communication || '—'}</div>
+      <div style="margin-top:14px; padding: 10px 14px; background: rgba(201,169,110,0.08); border-radius:8px; border-left: 3px solid var(--gold);">
+        <div style="font-size:11px; color: var(--gold); letter-spacing:2px; margin-bottom:4px;">AI 对话风格</div>
+        <div style="font-size:13px; color: var(--text-secondary);">${toneLabels[data.interaction_style?.tone_hint] || data.interaction_style?.tone_hint || '综合适配'}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✦ 命盘运势概览</div>
+      <div class="result-section">
+        <div style="color: var(--accent-blue); font-size:12px; letter-spacing:2px; margin-bottom:6px;">◈ 事业</div>
+        <div class="result-text">${data.fortune_overview?.career || '—'}</div>
+      </div>
+      <div class="divider"></div>
+      <div class="result-section">
+        <div style="color: var(--accent-rose); font-size:12px; letter-spacing:2px; margin-bottom:6px;">◈ 感情</div>
+        <div class="result-text">${data.fortune_overview?.love || '—'}</div>
+      </div>
+      <div class="divider"></div>
+      <div class="result-section">
+        <div style="color: var(--gold); font-size:12px; letter-spacing:2px; margin-bottom:6px;">◈ 财运</div>
+        <div class="result-text">${data.fortune_overview?.wealth || '—'}</div>
+      </div>
+      <div class="divider"></div>
+      <div class="result-section">
+        <div style="color: var(--accent-teal); font-size:12px; letter-spacing:2px; margin-bottom:6px;">◈ 健康</div>
+        <div class="result-text">${data.fortune_overview?.health || '—'}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✦ 命盘综合建议</div>
+      <div class="result-text" style="line-height:2.2;">${data.advice || '—'}</div>
+    </div>
+  `;
+}
+
+// ─── Chat ─────────────────────────────────────────────────
+function initChat() {
+  document.getElementById('chat-no-profile').style.display = 'none';
+  document.getElementById('chat-main').style.display = 'block';
+  chatHistory = [];
+  const box = document.getElementById('chat-box');
+  box.innerHTML = '';
+  addMsg('ai', `✦ 命盘已解读完毕。我已深悉您的命盘玄机，可以回答关于事业、感情、财运、流年等一切问题。请问您想了解什么？`);
+}
+
+function addMsg(role, text) {
+  const box = document.getElementById('chat-box');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  const avatar = role === 'ai'
+    ? `<div class="msg-avatar ai">☯</div>`
+    : `<div class="msg-avatar user-av">✦</div>`;
+  div.innerHTML = `${avatar}<div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+function addTyping() {
+  const box = document.getElementById('chat-box');
+  const div = document.createElement('div');
+  div.className = 'msg ai';
+  div.id = 'typing-indicator';
+  div.innerHTML = `<div class="msg-avatar ai">☯</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+function detectTopic(text) {
+  const emotionKeywords = ['感情','爱情','恋爱','男友','女友','婚姻','伴侣','桃花','分手','暗恋','相处','情感','喜欢','爱','结婚','前任'];
+  const careerKeywords = ['事业','工作','职业','创业','升职','跳槽','收入','生意','财运','赚钱','钱','投资','老板','公司','项目','IP','起盘','职场'];
+
+  const isEmotion = emotionKeywords.some(k => text.includes(k));
+  const isCareer = careerKeywords.some(k => text.includes(k));
+
+  if (isEmotion && !isCareer) return 'emotion';
+  if (isCareer && !isEmotion) return 'career';
+  return 'general';
+}
+
+function buildChatSystem(topic) {
+  const profile = userProfile?.parsed;
+  const info = userProfile?.birthInfo;
+
+  let base = `你是一位精通中西方玄学的命理大师，同时掌握紫微斗数、八字、星盘占星。
+
+【用户命盘档案】
+- 姓名：${info?.name || '命主'}
+- 出生：${info?.year}年${info?.month}月${info?.day}日${info?.hour}时，出生于${info?.place}
+- 八字：${profile?.bazi || info?.bazi || '已推算'}
+- 太阳星座：${profile?.astro?.sun || '已推算'}
+- 月亮星座：${profile?.astro?.moon || '已推算'}
+- 上升星座：${profile?.astro?.rising || '已推算'}
+- 性格特质：${profile?.personality?.core || ''}
+- 相处偏好：${profile?.interaction_style?.preferred || ''}
+- 对话风格偏好：${profile?.interaction_style?.tone_hint || '综合适配'}
+
+【对话规则】
+1. 严禁输出任何Markdown格式（不用**加粗**、不用#标题、不用---分割线、不用列表符号*/-）
+2. 用自然语言段落回答，口语流畅
+3. 依据用户的相处偏好（${profile?.interaction_style?.tone_hint || '综合'}风格）调整语气
+4. 结合命盘信息给出具体、有深度的玄学分析
+5. 回答要有温度，不要过于生硬`;
+
+  if (topic === 'emotion') {
+    base += `\n\n【情感问题专属指引 - 曲曲大女人模式】\n${QUQU_SYSTEM}\n结合命盘中的桃花星、感情宫位、金星位置进行分析。`;
+  } else if (topic === 'career') {
+    base += `\n\n【事业问题专属指引 - 谢胜子操盘模式】\n${XIESZ_SYSTEM}\n结合命盘中的官禄宫、财帛宫、事业星进行分析。`;
+  }
+
+  return base;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || isLoading) return;
+  if (!userProfile) {
+    alert('请先完成命盘推演');
+    return;
+  }
+
+  input.value = '';
+  isLoading = true;
+  document.getElementById('send-btn').disabled = true;
+
+  addMsg('user', text);
+  chatHistory.push({ role: 'user', content: text });
+
+  const topic = detectTopic(text);
+  addTyping();
+
+  try {
+    const apiKey = getApiKey();
+    if (!apiKey) throw new Error('请先配置 DeepSeek API Key');
+
+    const systemPrompt = buildChatSystem(topic);
+
+    const resp = await fetch('https://api.deepseek.com/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'deepseek-chat',
+        max_tokens: 1200,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          ...chatHistory.slice(-8)
+        ],
+        temperature: 0.85
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error?.message || `HTTP ${resp.status}`);
+    }
+
+    const data = await resp.json();
+    const reply = data.choices[0].message.content;
+
+    chatHistory.push({ role: 'assistant', content: reply });
+    removeTyping();
+    addMsg('ai', reply);
+  } catch (e) {
+    removeTyping();
+    addMsg('ai', `⚠ 推演失败：${e.message}`);
+  }
+
+  isLoading = false;
+  document.getElementById('send-btn').disabled = false;
+}
+
+function sendQuick(text) {
+  document.getElementById('chat-input').value = text;
+  sendMessage();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function switchTabDirect(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const idx = { info: 0, analysis: 1, chat: 2 }[name] ?? 0;
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+}
+
+// Init chat panel
+document.getElementById('chat-no-profile').style.display = 'block';
+document.getElementById('chat-main').style.display = 'none';
+</script>
+
+
+</body></html>
