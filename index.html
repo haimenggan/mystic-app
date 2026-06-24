@@ -638,10 +638,10 @@
     </div>
 
     <div class="api-key-section">
-      <div style="color: var(--accent-purple); font-size: 12px; margin-bottom: 4px;">⚙ DeepSeek API 密钥配置</div>
-      <div>输入您的 DeepSeek API Key 以启用 AI 深度推演（密钥仅存于本地浏览器，不上传服务器）</div>
+      <div style="color: var(--accent-purple); font-size: 12px; margin-bottom: 4px;">⚙ Claude API 密钥配置</div>
+      <div>输入您的 Claude (Anthropic) API Key 以启用 AI 深度推演（密钥仅存于本地浏览器，不上传服务器）</div>
       <div class="api-key-row">
-        <input type="password" id="api-key" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx" style="flex:1">
+        <input type="password" id="api-key" placeholder="sk-ant-xxxxxxxxxxxxxxxxxxxxxxxx" style="flex:1">
         <button class="btn-small" onclick="saveApiKey()">保存</button>
         <button class="btn-small" onclick="clearApiKey()">清除</button>
       </div>
@@ -727,19 +727,19 @@ const XIESZ_SYSTEM = `你现在激活了"谢胜子事业操盘"模式。
 function saveApiKey() {
   const key = document.getElementById('api-key').value.trim();
   if (!key) return;
-  localStorage.setItem('deepseek_key', key);
+  localStorage.setItem('claude_key', key);
   document.getElementById('key-status').textContent = '✓ API Key 已保存至本地';
   document.getElementById('api-key').value = '●'.repeat(20);
 }
 
 function clearApiKey() {
-  localStorage.removeItem('deepseek_key');
+  localStorage.removeItem('claude_key');
   document.getElementById('api-key').value = '';
   document.getElementById('key-status').textContent = '已清除';
 }
 
 function getApiKey() {
-  return localStorage.getItem('deepseek_key') || '';
+  return localStorage.getItem('claude_key') || '';
 }
 
 window.addEventListener('load', () => {
@@ -915,7 +915,7 @@ async function startAnalysis() {
   };
 
   try {
-    const result = await callDeepSeek(buildAnalysisPrompt(birthInfo), null, 2500);
+    const result = await callClaude(buildAnalysisPrompt(birthInfo), null, 2500);
     userProfile = { birthInfo, analysisResult: result };
     renderAnalysis(result, birthInfo);
     initChat();
@@ -979,24 +979,25 @@ function buildAnalysisPrompt(info) {
 }`;
 }
 
-async function callDeepSeek(prompt, systemOverride, maxTokens = 1500) {
+async function callClaude(prompt, systemOverride, maxTokens = 1500) {
   const apiKey = getApiKey();
-  if (!apiKey) throw new Error('请先配置 DeepSeek API Key');
+  if (!apiKey) throw new Error('请先配置 Claude API Key');
 
   const system = systemOverride || '你是一位精通中西方玄学的命理大师。';
-  const messages = [{ role: 'user', content: prompt }];
 
-  const resp = await fetch('https://api.deepseek.com/chat/completions', {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
     },
     body: JSON.stringify({
-      model: 'deepseek-chat',
+      model: 'claude-opus-4-8',
       max_tokens: maxTokens,
-      messages: [{ role: 'system', content: system }, ...messages],
-      temperature: 0.8
+      system: system,
+      messages: [{ role: 'user', content: prompt }]
     })
   });
 
@@ -1006,7 +1007,7 @@ async function callDeepSeek(prompt, systemOverride, maxTokens = 1500) {
   }
 
   const data = await resp.json();
-  return data.choices[0].message.content;
+  return data.content[0].text;
 }
 
 function renderAnalysis(raw, birthInfo) {
@@ -1232,24 +1233,27 @@ async function sendMessage() {
 
   try {
     const apiKey = getApiKey();
-    if (!apiKey) throw new Error('请先配置 DeepSeek API Key');
+    if (!apiKey) throw new Error('请先配置 Claude API Key');
 
     const systemPrompt = buildChatSystem(topic);
 
-    const resp = await fetch('https://api.deepseek.com/chat/completions', {
+    // Claude 要求 messages 仅含 user/assistant 且首条为 user
+    let recent = chatHistory.slice(-8);
+    if (recent.length && recent[0].role === 'assistant') recent = recent.slice(1);
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
       },
       body: JSON.stringify({
-        model: 'deepseek-chat',
+        model: 'claude-opus-4-8',
         max_tokens: 1200,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          ...chatHistory.slice(-8)
-        ],
-        temperature: 0.85
+        system: systemPrompt,
+        messages: recent
       })
     });
 
@@ -1259,7 +1263,7 @@ async function sendMessage() {
     }
 
     const data = await resp.json();
-    const reply = data.choices[0].message.content;
+    const reply = data.content[0].text;
 
     chatHistory.push({ role: 'assistant', content: reply });
     removeTyping();
